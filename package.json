@@ -1,0 +1,33 @@
+{
+  "name": "jarvis-pc",
+  "productName": "Jarvis",
+  "version": "1.0.0",
+  "description": "Hold-to-talk voice assistant and dictation for Windows",
+  "main": "main.js",
+  "author": "yobro-ship-it",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "uiohook-napi": "1.5.4"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.yobro.jarvis",
+    "productName": "Jarvis",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "brain.js", "actions.js", "ps.js", "store.js", "keys.js", "renderer/**", "assets/**", "package.json"],
+    "asar": true,
+    "asarUnpack": ["**/node_modules/uiohook-napi/**/*"],
+    "win": { "target": ["portable", "nsis"], "icon": "build/icon.ico" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "Jarvis-Setup-${version}.${ext}" },
+    "portable": { "artifactName": "Jarvis-${version}-portable.${ext}" }
+  }
+}

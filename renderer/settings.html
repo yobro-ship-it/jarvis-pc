@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Jarvis settings</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #14141a; color: #f0f0f6; font-family: "Segoe UI", system-ui, sans-serif; }
+  main { padding: 22px 26px 40px; max-width: 520px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: #9a9aa8; font-size: 13px; margin-bottom: 18px; }
+  .card { background: #1e1e28; border: 1px solid #2c2c3a; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #8f8fa3; margin: 0 0 10px; }
+  label { display: block; font-size: 14px; margin: 8px 0 4px; }
+  .hint { color: #9a9aa8; font-size: 12.5px; margin: 4px 0 0; line-height: 1.4; }
+  input[type=text], input[type=password] { width: 100%; box-sizing: border-box; background: #14141a; color: #f0f0f6; border: 1px solid #34344a; border-radius: 9px; padding: 9px 11px; font-size: 14px; }
+  button { background: #3a6df0; color: #fff; border: 0; border-radius: 9px; padding: 9px 14px; font-size: 14px; cursor: pointer; }
+  button.alt { background: #2c2c3f; }
+  button:hover { filter: brightness(1.12); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; }
+  .row .t { font-size: 14px; }
+  .key { background: #14141a; border: 1px solid #34344a; border-radius: 8px; padding: 6px 10px; font-size: 14px; min-width: 90px; text-align: center; }
+  .sw { position: relative; width: 44px; height: 24px; flex: none; }
+  .sw input { opacity: 0; width: 0; height: 0; }
+  .sw span { position: absolute; inset: 0; background: #3a3a4e; border-radius: 24px; transition: .2s; cursor: pointer; }
+  .sw span:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+  .sw input:checked + span { background: #3a6df0; }
+  .sw input:checked + span:before { transform: translateX(20px); }
+  #msg { font-size: 13px; margin-top: 8px; min-height: 18px; color: #9fe0b0; }
+  pre { background: #101016; border-radius: 10px; padding: 10px; font-size: 11.5px; max-height: 190px; overflow: auto; white-space: pre-wrap; color: #b8b8c8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Jarvis</h1>
+  <div class="sub">Version <span id="ver"></span>. Hold a key, talk, let go.</div>
+
+  <div class="card">
+    <h2>1. Groq key (free)</h2>
+    <div class="hint">Jarvis uses Groq to hear you and to think. Get a free key at console.groq.com/keys and paste it here. It is stored encrypted on this PC.</div>
+    <label for="key">API key <span id="keystate" class="hint"></span></label>
+    <input id="key" type="password" placeholder="gsk_...">
+    <div style="margin-top:10px;display:flex;gap:8px"><button id="savekey">Save key</button><button class="alt" id="testkey">Test key</button></div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Keys</h2>
+    <div class="row"><div><div class="t">Talk to Jarvis (hold)</div><div class="hint">Ask questions, open apps, control the PC.</div></div><div><span class="key" id="akey"></span> <button class="alt" id="achg">Change</button></div></div>
+    <div class="row"><div><div class="t">Dictation (hold)</div><div class="hint">Types what you say where the cursor is.</div></div><div><span class="key" id="dkey"></span> <button class="alt" id="dchg">Change</button></div></div>
+    <div class="hint">Hold the key for at least a moment, speak, then let go. Press another key at the same time and it is ignored, so shortcuts like Ctrl+C still work.</div>
+  </div>
+
+  <div class="card">
+    <h2>3. Options</h2>
+    <div class="row"><div><div class="t">Wake word: say "Jarvis"</div><div class="hint">Always listens through the mic. Short sounds that could be speech are sent to Groq to check for the word.</div></div><label class="sw"><input type="checkbox" id="wake"><span></span></label></div>
+    <div class="row"><div class="t">Speak answers out loud</div><label class="sw"><input type="checkbox" id="speak"><span></span></label></div>
+    <div class="row"><div><div class="t">Ask before risky actions</div><div class="hint">Deleting files, overwriting files, closing windows.</div></div><label class="sw"><input type="checkbox" id="confirm"><span></span></label></div>
+    <div class="row"><div class="t">Start with Windows</div><label class="sw"><input type="checkbox" id="autostart"><span></span></label></div>
+    <label for="name">What should Jarvis call you? (optional)</label>
+    <input id="name" type="text" placeholder="Your name">
+    <label for="lang">Language code (optional, like en, es, hi. Empty = automatic)</label>
+    <input id="lang" type="text" placeholder="en">
+  </div>
+
+  <div class="card">
+    <h2>Activity log</h2>
+    <pre id="log"></pre>
+    <div style="display:flex;gap:8px"><button class="alt" id="reload">Refresh</button><button class="alt" id="openlog">Open log file</button></div>
+  </div>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>
